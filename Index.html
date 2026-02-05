@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Best Friend Test 💛</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fff3c4, #ffe9a8);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 32px;
+  border-radius: 26px;
+  text-align: center;
+  width: 90%;
+  max-width: 380px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+  animation: pop 0.4s ease;
+  z-index: 10;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  color: #ff9f1c;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.5;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 12px 26px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 8px;
+  background: #ff9f1c;
+  color: white;
+}
+
+button.alt {
+  background: #eee;
+  color: #444;
+}
+
+/* FLOATING BACKGROUND */
+.float {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  animation: fall 3s linear forwards;
+  z-index: 20;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* CAT */
+.cat {
+  font-size: 60px;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
+
+.cat-text {
+  font-size: 15px;
+  margin-top: 8px;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="box">
+  <h1>💛</h1>
+  <p><b>3 steps</b> to find a best friend</p>
+  <button onclick="step1()">Start 😌</button>
+</div>
+
+<script>
+const box = document.getElementById("box");
+
+/* floating background */
+setInterval(() => {
+  const el = document.createElement("div");
+  el.className = "float";
+  el.innerText = Math.random() > 0.5 ? "✨" : "💛";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = (16 + Math.random() * 10) + "px";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 5000);
+}, 400);
+
+/* steps */
+function step1() {
+  box.innerHTML = `
+    <h1>Step 1</h1>
+    <p>What’s your name?</p>
+    <button onclick="step2()">Umang</button>
+    <button onclick="step2()">Umang</button>
+  `;
+}
+
+function step2() {
+  box.innerHTML = `
+    <h1>Step 2</h1>
+    <p>Do you have a best friend?</p>
+    <button id="yesBtn" onclick="hasBestfriend()">Yes</button>
+    <button onclick="noBestfriend()">No</button>
+  `;
+}
+
+function hasBestfriend() {
+  document.getElementById("yesBtn").remove();
+}
+
+function noBestfriend() {
+  step3();
+}
+
+function step3() {
+  box.innerHTML = `
+    <h1>Step 3</h1>
+    <p>Do you wanna be my best friend?</p>
+    <button onclick="finalYes()">Yes</button>
+    <button id="noBtn" class="alt" onclick="removeNo()">No</button>
+  `;
+}
+
+function removeNo() {
+  document.getElementById("noBtn").remove();
+}
+
+/* CONFETTI */
+function launchConfetti() {
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background =
+      ["#ff9f1c", "#ffd166", "#f4a261", "#e76f51"][Math.floor(Math.random() * 4)];
+    c.style.animationDuration = (2 + Math.random()) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+
+function finalYes() {
+  launchConfetti();
+  box.innerHTML = `
+    <div class="cat">🐱🎉</div>
+    <h1>CONGRATS!</h1>
+    <p>
+      You’re officially<br>
+      <b>my best friend</b> 😍
+    </p>
+    <div class="cat-text">
+      *happy cat noises*<br>
+      friendship unlocked 🔓💛
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
